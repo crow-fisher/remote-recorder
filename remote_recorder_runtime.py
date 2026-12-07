@@ -42,7 +42,7 @@ recordProc = None
 
 def startRecording():
     global recordProc
-    cmd = f"nohup arecord --format=cd /home/justin/output/{time.time()}.wav > /dev/null 2>&1 & echo $! > run.pid"
+    cmd = f"nohup arecord --format=cd /home/justin/output/{time.time()}.wav"
     args = shlex.split(cmd)
     recordProc = subprocess.Popen(args)
 
@@ -189,15 +189,3 @@ while (True):
     watchLineState()
     writeButtonPressLEDValue()
     watchRuntimeState()
-
-
-
-
-# while (True):
-#     get_line_value(INPUT_BLUE)
-    # if (get_line_value(INPUT_BLUE)):
-    #     ledBlink(INPUT_BLUE)    
-    # if (get_line_value(INPUT_RED)):
-    #     ledBlink(INPUT_RED)    
-    # if (get_line_value(INPUT_GREEN)):
-    #     ledBlink(INPUT_GREEN)    
