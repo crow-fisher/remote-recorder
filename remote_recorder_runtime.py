@@ -42,7 +42,7 @@ recordProc = None
 
 def startRecording():
     global recordProc
-    cmd = f"nohup arecord --format=cd /home/justin/output/{time.time()}.wav"
+    cmd = f"sudo nohup arecord --format=cd /home/justin/output/{time.time()}.wav"
     args = shlex.split(cmd)
     recordProc = subprocess.Popen(args)
 
