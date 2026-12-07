@@ -10,6 +10,15 @@ from gpiod.edge_event import EdgeEvent
 from gpiod.line import Bias, Edge
 
 import shlex, subprocess
+import datetime
+
+import logging
+import time
+from logging.handlers import RotatingFileHandler 
+
+import os
+
+
 
 LED_GREEN = 17
 LED_BLUE = 27
@@ -40,11 +49,15 @@ io_map = {
 
 recordProc = None 
 
+xdg_env = os.environ.copy()
+xdg_env["XDG_RUNTIME_DIR"] = "1000"
+
 def startRecording():
-    global recordProc
-    cmd = f"sudo nohup arecord --format=cd /home/justin/output/{time.time()}.wav"
+    global recordProc, xdg_env
+    cmd = f"/usr/bin/arecord --format=cd /home/justin/output/{datetime.datetime.now().strftime('%Y_%m_%d%H%M%S')}.wav -D hw:1,0"
+    print(cmd)
     args = shlex.split(cmd)
-    recordProc = subprocess.Popen(args)
+    recordProc = subprocess.Popen(args, env=xdg_env)
 
     ledBlink(LED_RED, True)
     time.sleep(.2)
@@ -122,7 +135,7 @@ def watchLineState() -> None:
             LAST_STATE_CHANGE = time.time()
             if (event.event_type is event.Type.FALLING_EDGE):
                 arr.append([time.time()])
-            elif (event.event_type is event.Type.RISING_EDGE):
+            elif (event.event_type is event.Type.RISING_EDGE) and len(arr) > 0:
                 arr[-1].append(time.time())
 
 def writeButtonPressLEDValue():
